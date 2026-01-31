@@ -1,1 +1,181 @@
-/* Add styles here */
+:root {
+    --bg-color: #0D1117;
+    --primary-text-color: #C9D1D9;
+    --secondary-text-color: #8B949E;
+    --border-color: #30363D;
+    --card-bg-color: #161B22;
+    --accent-blue: #3498DB;
+    --green-color: #2ECC71;
+    --red-color: #E74C3C;
+    --yellow-color: #F1C40F;
+    --green-glow: 0 0 8px rgba(46, 204, 113, 0.7);
+    --red-glow: 0 0 8px rgba(231, 76, 60, 0.7);
+    --yellow-glow: 0 0 8px rgba(241, 196, 15, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+    text-align: center;
+    color: var(--accent-blue);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    text-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+.asset-selector {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.asset-btn {
+    background-color: var(--card-bg-color);
+    color: var(--primary-text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: background-color 0.3s, box-shadow 0.3s, color 0.3s;
+}
+
+.asset-btn:hover {
+    background-color: #1f252d;
+}
+
+.asset-btn.active {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+}
+
+main {
+    flex-grow: 1;
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card h2 {
+    color: var(--secondary-text-color);
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.price-up {
+    color: var(--green-color);
+    text-shadow: var(--green-glow);
+}
+
+.price-down {
+    color: var(--red-color);
+    text-shadow: var(--red-glow);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0D1117;
+}
+
+.badge.buy { background-color: var(--green-color); box-shadow: var(--green-glow); }
+.badge.strong-buy { background-color: var(--green-color); box-shadow: var(--green-glow); }
+.badge.sell { background-color: var(--red-color); box-shadow: var(--red-glow); }
+.badge.strong-sell { background-color: var(--red-color); box-shadow: var(--red-glow); }
+.badge.neutral { background-color: var(--yellow-color); box-shadow: var(--yellow-glow); }
+
+.chart-container {
+    width: 100%;
+    height: 500px;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--secondary-text-color);
+    border-top: 1px solid var(--border-color);
+}
+
+footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* For smaller screens */
+@media (max-width: 600px) {
+    body {
+        padding: 0.5rem;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .card p {
+        font-size: 1.2rem;
+    }
+}

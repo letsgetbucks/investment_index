@@ -1,14 +1,51 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 투자 지표 대시보드</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <header>
+            <h1>실시간 투자 지표 대시보드</h1>
+            <div class="asset-selector">
+                <button class="asset-btn active" data-symbol="BTCUSDT">BTC/USDT</button>
+                <button class="asset-btn" data-symbol="ETHUSDT">ETH/USDT</button>
+                <button class="asset-btn" data-symbol="QQQ">QQQ (Stock)</button>
+                <button class="asset-btn" data-symbol="TSLA">TSLA (Stock)</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="info-cards">
+                <div class="card">
+                    <h2 id="asset-title">BTC/USDT</h2>
+                    <p id="asset-price" class="price-up">$0.00</p>
+                </div>
+                <div class="card">
+                    <h2>RSI (14)</h2>
+                    <p id="rsi-value">--</p>
+                </div>
+                <div class="card">
+                    <h2>Signal</h2>
+                    <p><span id="signal-badge" class="badge neutral">--</span></p>
+                </div>
+            </div>
+
+            <div class="chart-container" id="chart-container">
+                <!-- TradingView Chart will be rendered here -->
+            </div>
+        </main>
+
+        <footer>
+            <p>데이터 제공: <a href="https://www.binance.com/" target="_blank">Binance API</a> | 차트: <a href="https://www.tradingview.com/" target="_blank">Lightweight Charts™</a></p>
+        </footer>
+    </div>
+
+    <script src="main.js" type="module"></script>
 </body>
 </html>
